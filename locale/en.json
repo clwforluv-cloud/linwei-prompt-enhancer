@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Linwei prompt enhancer",
+    "description": "Adds a small button to the composer: one click rewrites your draft into a bounded task brief (goal / verified facts / scope & non-goals / red lines / acceptance / cadence / decision points), organizing details you already mentioned in this conversation into the facts section. Confirmations, thanks and chit-chat stay untouched; one click restores your original draft. Rewrites use the conversation's own model and are processed locally."
+  }
+}
