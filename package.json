@@ -1,6 +1,6 @@
 {
   "name": "@local/linwei-prompt-enhancer",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
   "description": "Rewrites composer drafts into bounded task briefs (goal / verified facts / scope & non-goals / red lines / acceptance / cadence / decision points), organizing details already mentioned in the conversation.",

@@ -13,6 +13,7 @@ window.__ModuleLoader__.load({
         'tip.empty': 'Draft is empty',
         'tip.noActions': 'No composer inputActions in this surface',
         'tip.pass': 'Chit-chat detected — kept as is',
+        'tip.asked': 'Contradictions found — questions in the draft, answer then send',
         'tip.applied': 'Draft replaced. Click again to restore.',
         'tip.restored': 'Original draft restored',
         'tip.failed': 'Rewrite failed: {message}',
@@ -25,6 +26,7 @@ window.__ModuleLoader__.load({
         'tip.empty': '草稿为空',
         'tip.noActions': '当前界面没有 inputActions',
         'tip.pass': '闲聊/确认类输入，保持原样',
+        'tip.asked': '发现矛盾，已列出待澄清问题——回答后发送（可还原）',
         'tip.applied': '已替换为带边界任务书，再点一次还原',
         'tip.restored': '已还原原草稿',
         'tip.failed': '改写失败：{message}',
@@ -133,6 +135,18 @@ window.__ModuleLoader__.load({
             if (body.passthrough) {
               setPhase('idle');
               flash(t('tip.pass'));
+              return;
+            }
+            if (body.asked) {
+              // contradiction found: the rewrite lists the questions and echoes
+              // the draft; adopt it so the user can answer inline, restorable.
+              originalRef.current = draft;
+              inputActions.setDraft(body.rewritten);
+              try {
+                inputActions.persistDraft && inputActions.persistDraft();
+              } catch {}
+              setPhase('applied');
+              flash(t('tip.asked'));
               return;
             }
             originalRef.current = draft;
